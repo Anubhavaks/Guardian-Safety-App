@@ -12,6 +12,7 @@ import os
 import speech_recognition as sr
 from pydub import AudioSegment
 import threading
+from dotenv import load_dotenv
 
 import models
 import schemas
@@ -26,8 +27,13 @@ app = FastAPI(title="Guardian Safety API")
 
 # --- TWILIO SETUP ---
 # Replace these with the actual keys from your Twilio Dashboard
-TWILIO_ACCOUNT_SID = "ACa9f31425c4f4b5471468430a5b7d4790"
-TWILIO_AUTH_TOKEN = "f4d164b07c92d4b5f7b0cfaa173f14fb"
+# Load environment variables from the .env file
+load_dotenv()
+# Fetch the keys securely from the environment
+account_sid = os.getenv("ACa9f31425c4f4b5471468430a5b7d4790")
+auth_token = os.getenv("f4d164b07c92d4b5f7b0cfaa173f14fb")
+
+client = Client(account_sid, auth_token)
 TWILIO_PHONE_NUMBER = "+19862864233" # Make sure to include the country code, e.g., +1 or +91
 
 # 3. CORS Middleware (Essential for Flutter/Web)
