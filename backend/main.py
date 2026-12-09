@@ -29,12 +29,10 @@ app = FastAPI(title="Guardian Safety API")
 # Replace these with the actual keys from your Twilio Dashboard
 # Load environment variables from the .env file
 load_dotenv()
-# Fetch the keys securely from the environment
-account_sid = os.getenv("ACa9f31425c4f4b5471468430a5b7d4790")
-auth_token = os.getenv("f4d164b07c92d4b5f7b0cfaa173f14fb")
 
-client = Client(account_sid, auth_token)
-TWILIO_PHONE_NUMBER = "+19862864233" # Make sure to include the country code, e.g., +1 or +91
+TWILIO_ACCOUNT_SID = os.getenv("TWILIO_ACCOUNT_SID")
+TWILIO_AUTH_TOKEN = os.getenv("TWILIO_AUTH_TOKEN")
+TWILIO_PHONE_NUMBER = os.getenv("TWILIO_PHONE_NUMBER")
 
 # 3. CORS Middleware (Essential for Flutter/Web)
 app.add_middleware(

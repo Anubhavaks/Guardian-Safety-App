@@ -1,7 +1,4 @@
 import 'package:flutter/material.dart';
-
-// We will create this file in the next step!
-import 'screens/login_screen.dart';
 import 'screens/splash_screen.dart';
 
 void main() {
@@ -17,13 +14,14 @@ class GuardianApp extends StatelessWidget {
       title: 'Guardian Safety',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
+        brightness: Brightness.dark,
+        scaffoldBackgroundColor: const Color(0xFF0B0C10),
         colorScheme: ColorScheme.fromSeed(
-          seedColor: Colors.deepPurple,
-          brightness: Brightness.light,
+          seedColor: const Color(0xFF66FCF1),
+          brightness: Brightness.dark,
         ),
         useMaterial3: true,
       ),
-      // For now, the app boots directly to the Login Screen
       home: const SplashScreen(),
     );
   }
